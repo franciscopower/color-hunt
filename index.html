@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Hunt Challenge</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #1a1a2e;
+        color: #eee;
+        transition: background-color 0.8s ease;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: 0.05em;
+      }
+
+      .instructions {
+        font-size: 1.1rem;
+        max-width: 500px;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+        opacity: 0.85;
+      }
+
+      #reveal-btn {
+        font-size: 1.3rem;
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        background: #e94560;
+        color: #fff;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+      }
+
+      #reveal-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+      }
+
+      #reveal-btn:active {
+        transform: scale(0.97);
+      }
+
+      .color-result {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .color-name {
+        font-size: 4rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .color-message {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 450px;
+        line-height: 1.6;
+      }
+
+      .dark-text {
+        color: #1a1a2e;
+      }
+
+      .light-text {
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Color Hunt Challenge</h1>
+
+    <p class="instructions">
+      Ready for your photography color challenge? Click the button below to
+      reveal your assigned color. Go out and capture the world through that
+      color!
+    </p>
+
+    <button id="reveal-btn">Reveal My Color</button>
+
+    <div class="color-result" id="color-result">
+      <span class="color-name" id="color-name"></span>
+      <p class="color-message">
+        This is your color! Go find and photograph it everywhere.
+      </p>
+    </div>
+
+    <script>
+      const COLORS = [
+        { name: "Red", hex: "#E63946", textClass: "light-text" },
+        { name: "Orange", hex: "#F77F00", textClass: "dark-text" },
+        { name: "Yellow", hex: "#FCBF49", textClass: "dark-text" },
+        { name: "Green", hex: "#2d9d3d", textClass: "light-text" },
+        { name: "Blue", hex: "#264688", textClass: "light-text" },
+        { name: "Purple", hex: "#7B2D8E", textClass: "light-text" },
+        { name: "Pink", hex: "#FF6B9D", textClass: "dark-text" },
+      ];
+
+      function getAssignedIndex() {
+        const key = "colorhunt_index";
+        let stored = localStorage.getItem(key);
+        if (stored !== null) {
+          return parseInt(stored, 10);
+        }
+        const index = Math.floor(Math.random() * COLORS.length);
+        localStorage.setItem(key, index);
+        return index;
+      }
+
+      document
+        .getElementById("reveal-btn")
+        .addEventListener("click", function () {
+          const index = getAssignedIndex();
+          const color = COLORS[index];
+
+          // Hide button and instructions
+          this.style.display = "none";
+          document.querySelector(".instructions").style.display = "none";
+
+          // Change background
+          document.body.style.backgroundColor = color.hex;
+
+          // Apply text color class
+          document.body.classList.add(color.textClass);
+
+          // Show result
+          const resultEl = document.getElementById("color-result");
+          const nameEl = document.getElementById("color-name");
+          nameEl.textContent = color.name;
+          resultEl.style.display = "flex";
+        });
+    </script>
+  </body>
+</html>
